@@ -1,15 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- ============================================================================
+     PAISLEY IN YOUR POCKET (PiP) - HOTELS & ACCOMMODATION PAGE
+     Showcases hotel options with pricing, amenities, and booking features
+     Cards include luxury/popular/budget badges and booking buttons
+     ============================================================================ -->
 <head>
+    <!-- Character encoding and responsive viewport -->
     <meta charset="utf-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Performance: Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Modern typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main stylesheets -->
     <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <!-- Font Awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <title>Hotels & Accommodation - PiP | Paisley in your Pocket</title>
+    
+    <!-- Page-specific styles for hotel grid and cards -->
     <style>
+        /* === HOTEL GRID ===
+           Responsive grid layout with larger minimum width for hotel cards
+        */
         .hotel-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -18,6 +37,11 @@
             margin: 3rem auto;
             padding: 0 2rem;
         }
+        
+        /* === HOTEL CARD ===
+           Card component with larger rounded corners and shadow
+           More prominence than other card types
+        */
         .hotel-card {
             background: white;
             border-radius: 20px;
@@ -26,10 +50,17 @@
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
         }
+        
+        /* Card hover state - lift higher due to premium nature */
         .hotel-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
         }
+        
+        /* === HOTEL BADGE ===
+           Floating label for hotel tier (Luxury, Popular, Budget)
+           Uses gradient background for visual distinction
+        */
         .hotel-badge {
             position: absolute;
             top: 1.25rem;
@@ -43,6 +74,11 @@
             z-index: 10;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
+        
+        /* === HOTEL IMAGE SECTION ===
+           Placeholder with gradient background
+           Larger than restaurant cards to emphasize accommodations
+        */
         .hotel-image {
             width: 100%;
             height: 240px;
@@ -54,15 +90,23 @@
             color: white;
             position: relative;
         }
+        
+        /* === HOTEL CONTENT SECTION ===
+           Larger padding for premium accommodation details
+        */
         .hotel-content {
             padding: 2rem;
         }
+        
+        /* Hotel name heading - larger and bolder */
         .hotel-content h3 {
             font-size: 1.75rem;
             margin-bottom: 0.5rem;
             color: #1a202c;
             font-weight: 700;
         }
+        
+        /* Hotel rating display with stars */
         .hotel-rating {
             display: flex;
             align-items: center;
@@ -71,11 +115,17 @@
             font-size: 1rem;
             margin-bottom: 1rem;
         }
+        
+        /* Hotel description text */
         .hotel-content p {
             color: #4a5568;
             line-height: 1.8;
             margin-bottom: 1.5rem;
         }
+        
+        /* === HOTEL FEATURES ===
+           Horizontal list of amenities and facilities
+        */
         .hotel-features {
             display: flex;
             gap: 1rem;
@@ -124,11 +174,13 @@
     </style>
 </head>
 <body>
+    <!-- ========== HEADER ========== -->
     <header>
         <h1>PiP</h1>
         <h2>Hotels & Accommodation</h2>
     </header>
 
+    <!-- ========== NAVIGATION ========== -->
     <nav class="icon-bar">
         <a href="../index.html" aria-label="Home"><i class="fa fa-home"></i></a>
         <a href="attractions.html" aria-label="Attractions"><i class="fa fa-camera-retro"></i></a>
@@ -137,10 +189,15 @@
         <a href="info.html" aria-label="Information"><i class="fa fa-info"></i></a>
     </nav>
 
+    <!-- ========== PAGE CONTENT ========== -->
     <h1>Where to Stay</h1>
     <p>Find the perfect accommodation for your visit to Paisley, from luxury hotels to budget-friendly options.</p>
     
+    <!-- ========== HOTEL GRID ==========
+         Grid of hotel cards with ratings, amenities, pricing, and booking buttons
+    -->
     <div class="hotel-grid">
+        <!-- Luxury Hotel Card -->
         <div class="hotel-card">
             <div class="hotel-badge">⭐ Luxury</div>
             <div class="hotel-image">

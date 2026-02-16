@@ -1,26 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- ============================================================================
+     PAISLEY IN YOUR POCKET (PiP) - VISITOR INFORMATION PAGE
+     Provides general information about Paisley with info cards and FAQ accordion
+     Includes transportation, services, and frequently asked questions
+     ============================================================================ -->
 <head>
+    <!-- Character encoding and responsive viewport -->
     <meta charset="utf-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Performance: Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Modern typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main stylesheets -->
     <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <!-- Font Awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <title>Information - PiP | Paisley in your Pocket</title>
+    
+    <!-- Page-specific styles for info cards and FAQ accordion -->
     <style>
+        /* === INFO SECTION ===
+           Main content wrapper with max-width and padding
+        */
         .info-section {
             max-width: 1200px;
             margin: 3rem auto;
             padding: 0 2rem;
         }
+        
+        /* === INFO GRID ===
+           Responsive grid for information cards
+           Displays services, transportation, and facilities
+        */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin: 2rem 0;
         }
+        
+        /* === INFO CARD ===
+           Individual information card with icon and text
+           Includes hover lift effect
+        */
         .info-card {
             background: white;
             padding: 2rem;
@@ -28,10 +57,17 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
+        
+        /* Card hover state */
         .info-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
         }
+        
+        /* === INFO ICON ===
+           Circular icon with gradient background
+           Positioned at top of card
+        */
         .info-icon {
             width: 70px;
             height: 70px;
@@ -44,16 +80,24 @@
             font-size: 2rem;
             margin-bottom: 1.5rem;
         }
+        
+        /* Card heading */
         .info-card h3 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
             color: #1a202c;
         }
+        
+        /* Card description text */
         .info-card p {
             color: #4a5568;
             line-height: 1.8;
             margin-bottom: 1rem;
         }
+        
+        /* === INFO LINK ===
+           Styled links with arrow animation on hover
+        */
         .info-link {
             color: #667eea;
             font-weight: 600;
@@ -63,15 +107,24 @@
             gap: 0.5rem;
             transition: all 0.3s;
         }
+        
         .info-link:hover {
             gap: 0.75rem;
             color: #5568d3;
         }
+        
+        /* === FAQ SECTION ===
+           Container for accordion-style FAQ items
+        */
         .faq-section {
             max-width: 900px;
             margin: 4rem auto;
             padding: 0 2rem;
         }
+        
+        /* === FAQ ITEM ===
+           Individual FAQ with accordion toggle functionality
+        */
         .faq-item {
             background: white;
             padding: 2rem;
@@ -112,11 +165,13 @@
     </style>
 </head>
 <body>
+    <!-- ========== HEADER ========== -->
     <header>
         <h1>PiP</h1>
         <h2>Visitor Information</h2>
     </header>
 
+    <!-- ========== NAVIGATION ========== -->
     <nav class="icon-bar">
         <a href="../index.html" aria-label="Home"><i class="fa fa-home"></i></a>
         <a href="attractions.html" aria-label="Attractions"><i class="fa fa-camera-retro"></i></a>
@@ -125,11 +180,16 @@
         <a class="active" href="info.html" aria-label="Information" aria-current="page"><i class="fa fa-info"></i></a>
     </nav>
 
+    <!-- ========== INFO SECTION ==========
+         Main information content with cards grid
+    -->
     <div class="info-section">
         <h1>Essential Information</h1>
         <p>Everything you need to know to make the most of your visit to Paisley.</p>
         
+        <!-- ========== INFO CARDS GRID ========== -->
         <div class="info-grid">
+            <!-- Getting Here Card - Transportation information -->
             <div class="info-card">
                 <div class="info-icon">
                     <i class="fa fa-map-marked-alt"></i>
@@ -258,7 +318,7 @@
                 }
             });
             
-            // Toggle current FAQ
+            /* Toggle current FAQ open/close */
             answer.classList.toggle('active');
             icon.classList.toggle('rotated');
         }

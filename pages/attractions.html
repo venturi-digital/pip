@@ -1,15 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- ============================================================================
+     PAISLEY IN YOUR POCKET (PiP) - ATTRACTIONS PAGE
+     Showcases Paisley's major attractions in a responsive grid of cards
+     Each card includes icon, title, and description
+     ============================================================================ -->
 <head>
+    <!-- Character encoding and responsive viewport -->
     <meta charset="utf-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Performance: Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Modern typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main stylesheets -->
     <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <!-- Font Awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <title>Attractions - PiP | Paisley in your Pocket</title>
+    
+    <!-- Page-specific styles for attraction grid and cards -->
     <style>
+        /* === ATTRACTIONS GRID ===
+           Responsive grid layout using CSS Grid with auto-fit columns
+           Automatically adjusts number of columns based on available space
+        */
         .attraction-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -18,6 +38,11 @@
             margin: 3rem auto;
             padding: 0 2rem;
         }
+        
+        /* === ATTRACTION CARD ===
+           Individual card component with hover lift effect
+           Uses box-shadow for depth, smooth transitions
+        */
         .attraction-card {
             background: white;
             border-radius: 16px;
@@ -25,10 +50,17 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
             transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
         }
+        
+        /* Card hover state - lift up and increase shadow for depth */
         .attraction-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
         }
+        
+        /* === CARD IMAGE SECTION ===
+           Placeholder with gradient background and centered icon
+           Maintains aspect ratio at 300x200px
+        */
         .attraction-image {
             width: 100%;
             height: 200px;
@@ -39,14 +71,22 @@
             font-size: 4rem;
             color: white;
         }
+        
+        /* === CARD CONTENT SECTION ===
+           Text content area with padding and typography
+        */
         .attraction-content {
             padding: 1.5rem;
         }
+        
+        /* Card heading - large, prominent, dark color */
         .attraction-content h3 {
             font-size: 1.5rem;
             margin-bottom: 0.5rem;
             color: #1a202c;
         }
+        
+        /* Card description - secondary text color, comfortable line height */
         .attraction-content p {
             color: #4a5568;
             line-height: 1.6;
@@ -54,11 +94,17 @@
     </style>
 </head>
 <body>
+    <!-- ========== HEADER ==========
+         Page header with branding and section title
+    -->
     <header>
         <h1>PiP</h1>
         <h2>Attractions & Things to Do</h2>
     </header>
 
+    <!-- ========== NAVIGATION ==========
+         Icon navigation bar - attractions page is marked active
+    -->
     <nav class="icon-bar">
         <a href="../index.html" aria-label="Home"><i class="fa fa-home"></i></a>
         <a class="active" href="attractions.html" aria-label="Attractions" aria-current="page"><i class="fa fa-camera-retro"></i></a>
@@ -67,9 +113,15 @@
         <a href="info.html" aria-label="Information"><i class="fa fa-info"></i></a>
     </nav>
 
+    <!-- ========== PAGE TITLE ========== -->
     <h1>Explore Paisley's Attractions</h1>
     
+    <!-- ========== ATTRACTIONS GRID ==========
+         Grid of attraction cards showcasing major landmarks and activities
+         Each card contains icon, title, and description
+    -->
     <div class="attraction-grid">
+        <!-- Paisley Abbey -->
         <div class="attraction-card">
             <div class="attraction-image"><i class="fa fa-landmark"></i></div>
             <div class="attraction-content">
@@ -78,6 +130,7 @@
             </div>
         </div>
 
+        <!-- Paisley Museum -->
         <div class="attraction-card">
             <div class="attraction-image"><i class="fa fa-palette"></i></div>
             <div class="attraction-content">
@@ -86,6 +139,7 @@
             </div>
         </div>
 
+        <!-- Barshaw Park -->
         <div class="attraction-card">
             <div class="attraction-image"><i class="fa fa-tree"></i></div>
             <div class="attraction-content">
@@ -94,6 +148,7 @@
             </div>
         </div>
 
+        <!-- Paisley Town Hall -->
         <div class="attraction-card">
             <div class="attraction-image"><i class="fa fa-music"></i></div>
             <div class="attraction-content">
@@ -102,6 +157,7 @@
             </div>
         </div>
 
+        <!-- Paisley High Street -->
         <div class="attraction-card">
             <div class="attraction-image"><i class="fa fa-shopping-bag"></i></div>
             <div class="attraction-content">
@@ -110,6 +166,7 @@
             </div>
         </div>
 
+        <!-- Coats Observatory -->
         <div class="attraction-card">
             <div class="attraction-image"><i class="fa fa-camera"></i></div>
             <div class="attraction-content">
@@ -119,6 +176,7 @@
         </div>
     </div>
 
+    <!-- JavaScript application logic -->
     <script src="../js/main.js"></script>
 </body>
 </html>

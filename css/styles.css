@@ -3,27 +3,46 @@
    Modern, fluid design with glassmorphism, smooth animations, and accessibility
    ============================================================================ */
 
-/* --- DESIGN TOKENS (2026 Color Palette) --- */
+/* === DESIGN TOKENS (2026 Color Palette) ===
+   Central design system using CSS custom properties for consistency and maintainability
+   These variables are used throughout the stylesheet for colors, spacing, shadows, and transitions
+   Update these values to rebrand the entire app instantly
+*/
 :root {
+    /* Color Palette - Purple primary gradient for brand identity */
     --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     --accent-color: #667eea;
     --accent-hover: #5568d3;
-    --text-primary: #1a202c;
-    --text-secondary: #4a5568;
-    --text-light: #718096;
-    --bg-primary: #ffffff;
-    --bg-secondary: #f7fafc;
-    --bg-glass: rgba(255, 255, 255, 0.7);
+    
+    /* Typography Colors */
+    --text-primary: #1a202c;          /* Dark text for main content */
+    --text-secondary: #4a5568;        /* Medium gray for secondary text */
+    --text-light: #718096;            /* Light gray for tertiary text */
+    
+    /* Background Colors */
+    --bg-primary: #ffffff;            /* Main white background */
+    --bg-secondary: #f7fafc;          /* Light gray background for contrast */
+    --bg-glass: rgba(255, 255, 255, 0.7);  /* Glassmorphism effect base */
+    
+    /* Shadows - Depth and elevation */
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
     --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
     --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+    
+    /* Spacing and Sizing */
     --border-radius: 16px;
-    --transition-fast: 0.2s ease;
-    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Animation Timing - Consistent motion language */
+    --transition-fast: 0.2s ease;                                   /* Quick interactions */
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);        /* Smooth easing for UX */
 }
 
-/* --- RESET & BASE STYLES --- */
+
+/* === RESET & BASE STYLES ===
+   Universal box-sizing and browser reset for consistent rendering
+   Establishes baseline typography and smooth scrolling behavior
+*/
 * {
     margin: 0;
     padding: 0;
@@ -31,21 +50,26 @@
 }
 
 html {
-    scroll-behavior: smooth;
-    font-size: 16px;
+    scroll-behavior: smooth;  /* Enable smooth scrolling for anchor links */
+    font-size: 16px;          /* Base font size for rem calculations */
 }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-    line-height: 1.6;
+    line-height: 1.6;         /* Comfortable line spacing for readability */
     color: var(--text-primary);
-    background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);  /* Subtle gradient background */
+    -webkit-font-smoothing: antialiased;   /* Smooth font rendering on macOS */
+    -moz-osx-font-smoothing: grayscale;    /* Smooth font rendering on Firefox */
+    overflow-x: hidden;       /* Prevent horizontal scrollbar */
 }
 
-/* --- HEADER STYLES --- */
+
+
+/* === HEADER SECTION ===
+   Hero banner with gradient background and animated floating orbs
+   Creates visual impact on page load and establishes brand colors
+*/
 header {
     background: var(--primary-gradient);
     color: white;
@@ -56,6 +80,7 @@ header {
     box-shadow: var(--shadow-lg);
 }
 
+/* Decorative floating orbs in header background - creates depth and visual interest */
 header::before {
     content: '';
     position: absolute;
@@ -63,7 +88,7 @@ header::before {
     right: -10%;
     width: 300px;
     height: 300px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.1);  /* Semi-transparent white circle */
     border-radius: 50%;
     animation: float 8s ease-in-out infinite;
 }
@@ -80,21 +105,24 @@ header::after {
     animation: float 6s ease-in-out infinite reverse;
 }
 
+/* Floating animation for decorative orbs */
 @keyframes float {
     0%, 100% { transform: translate(0, 0) scale(1); }
     50% { transform: translate(20px, -20px) scale(1.05); }
 }
 
+/* Main header title - large, bold, shadow for readability */
 header h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2.5rem, 5vw, 4rem);  /* Responsive sizing using clamp() */
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.02em;             /* Tight letter spacing for impact */
     margin-bottom: 0.5rem;
     position: relative;
-    z-index: 1;
+    z-index: 1;                          /* Sit above decorative orbs */
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
+/* Subtitle text - descriptive tagline */
 header h2 {
     font-size: clamp(1rem, 2vw, 1.5rem);
     font-weight: 400;
@@ -104,29 +132,35 @@ header h2 {
     letter-spacing: 0.05em;
 }
 
-/* --- MODERN ICON NAVIGATION --- */
+
+
+/* === MODERN ICON NAVIGATION ===
+   Sticky navigation bar with circular icon buttons
+   Uses glassmorphism effect (frosted glass appearance) and smooth hover animations
+*/
 .icon-bar {
     display: flex;
     justify-content: center;
     gap: 1rem;
     padding: 1.5rem 1rem;
     background: var(--bg-glass);
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);        /* Blur effect for glassmorphism */
     -webkit-backdrop-filter: blur(20px);
     box-shadow: var(--shadow-md);
-    position: sticky;
+    position: sticky;                   /* Stays at top while scrolling */
     top: 0;
-    z-index: 100;
+    z-index: 100;                       /* Above most content */
     border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
+/* Individual navigation icon buttons */
 .icon-bar a {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 60px;
     height: 60px;
-    border-radius: 50%;
+    border-radius: 50%;               /* Perfect circle */
     background: white;
     color: var(--accent-color);
     text-decoration: none;
@@ -136,6 +170,7 @@ header h2 {
     overflow: hidden;
 }
 
+/* Hover effect background layer - reveals on hover */
 .icon-bar a::before {
     content: '';
     position: absolute;
@@ -145,6 +180,7 @@ header h2 {
     transition: opacity var(--transition-smooth);
 }
 
+/* Icon itself - layered above background */
 .icon-bar a i {
     position: relative;
     z-index: 1;
@@ -152,6 +188,7 @@ header h2 {
     transition: all var(--transition-smooth);
 }
 
+/* Hover and active states - lift button and fill with gradient */
 .icon-bar a:hover,
 .icon-bar a.active {
     transform: translateY(-4px) scale(1.05);
@@ -169,19 +206,24 @@ header h2 {
     transform: scale(1.1);
 }
 
-/* --- HERO IMAGE --- */
+
+
+/* === HERO IMAGE ===
+   Featured image section with lazy loading and animation
+*/
 .hero-image {
     width: 100%;
     max-height: 500px;
-    object-fit: cover;
+    object-fit: cover;                  /* Maintain aspect ratio and cover container */
     border-radius: var(--border-radius);
     box-shadow: var(--shadow-lg);
     margin: 2rem auto;
     display: block;
     max-width: 1200px;
-    animation: fadeInUp 0.8s ease-out;
+    animation: fadeInUp 0.8s ease-out; /* Fade in from bottom on load */
 }
 
+/* Fade and rise animation - creates smooth entrance */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -193,7 +235,12 @@ header h2 {
     }
 }
 
-/* --- CONTENT CONTAINER --- */
+
+
+/* === CONTENT CONTAINER STYLING ===
+   Main content wrapper styling - headers, paragraphs, buttons
+   Ensures maximum width and responsive padding for readability
+*/
 body > h1,
 body > p,
 body > button {
@@ -204,18 +251,20 @@ body > button {
     padding-right: 2rem;
 }
 
+/* Main page titles - gradient text effect */
 body > h1 {
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
     margin: 3rem auto 1.5rem;
     background: var(--primary-gradient);
-    -webkit-background-clip: text;
+    -webkit-background-clip: text;     /* Clip gradient to text */
     -webkit-text-fill-color: transparent;
     background-clip: text;
     letter-spacing: -0.02em;
-    animation: fadeInUp 0.6s ease-out 0.2s both;
+    animation: fadeInUp 0.6s ease-out 0.2s both;  /* Delayed fade in */
 }
 
+/* Body paragraphs - readable font size and color */
 body > p {
     font-size: 1.125rem;
     color: var(--text-secondary);
@@ -224,19 +273,25 @@ body > p {
     animation: fadeInUp 0.6s ease-out 0.3s both;
 }
 
+/* Bold text within paragraphs */
 body > p strong {
     color: var(--text-primary);
     font-weight: 600;
 }
 
-/* --- MODERN BUTTON STYLES --- */
+
+
+/* === BUTTON STYLES ===
+   Primary call-to-action buttons with gradient background
+   Includes ripple effect on hover and smooth transitions
+*/
 button {
     font-family: inherit;
     font-size: 1rem;
     font-weight: 600;
     padding: 1rem 2.5rem;
     border: none;
-    border-radius: 50px;
+    border-radius: 50px;               /* Fully rounded for modern look */
     background: var(--primary-gradient);
     color: white;
     cursor: pointer;
@@ -248,6 +303,7 @@ button {
     display: block;
 }
 
+/* Ripple effect layer - spreads on hover */
 button::before {
     content: '';
     position: absolute;
@@ -261,6 +317,7 @@ button::before {
     transition: width 0.6s, height 0.6s;
 }
 
+/* Hover state - lift button and expand ripple */
 button:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
@@ -271,11 +328,17 @@ button:hover::before {
     height: 300px;
 }
 
+/* Active/click state - brief press effect */
 button:active {
     transform: translateY(0);
 }
 
-/* --- GLASSMORPHISM MODAL --- */
+
+
+/* === GLASSMORPHISM MODAL ===
+   Modern signup modal with frosted glass effect
+   Includes backdrop blur and smooth slide-down animation
+*/
 .modal {
     display: none;
     position: fixed;
@@ -284,21 +347,23 @@ button:active {
     top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.6);   /* Semi-transparent overlay */
+    backdrop-filter: blur(8px);        /* Blur background */
     -webkit-backdrop-filter: blur(8px);
     animation: fadeIn 0.3s ease-out;
 }
 
+/* Fade in animation for modal overlay */
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
+/* Modal content container with glassmorphic appearance */
 .modal-content {
     position: relative;
     background: var(--bg-glass);
-    backdrop-filter: blur(30px);
+    backdrop-filter: blur(30px);       /* Strong blur for glass effect */
     -webkit-backdrop-filter: blur(30px);
     margin: 5% auto;
     padding: 0;
@@ -310,6 +375,7 @@ button:active {
     animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Modal entrance animation - slide from top */
 @keyframes slideDown {
     from {
         opacity: 0;
@@ -321,10 +387,12 @@ button:active {
     }
 }
 
+/* Inner content padding */
 .modal-content .container {
     padding: 2.5rem;
 }
 
+/* Modal heading - gradient text */
 .modal-content h1 {
     font-size: 2rem;
     font-weight: 700;
@@ -335,11 +403,13 @@ button:active {
     background-clip: text;
 }
 
+/* Modal description text */
 .modal-content p {
     color: var(--text-secondary);
     margin-bottom: 2rem;
 }
 
+/* Decorative divider with gradient fade */
 .modal-content hr {
     border: none;
     height: 1px;
@@ -347,6 +417,7 @@ button:active {
     margin: 1.5rem 0;
 }
 
+/* Close button - circular with icon rotation on hover */
 .close {
     position: absolute;
     right: 1.5rem;
@@ -368,10 +439,15 @@ button:active {
 .close:hover {
     color: var(--accent-color);
     background: rgba(102, 126, 234, 0.1);
-    transform: rotate(90deg);
+    transform: rotate(90deg);           /* Rotate X on hover */
 }
 
-/* --- FORM STYLES --- */
+
+
+/* === FORM STYLING ===
+   Input fields and form controls with modern aesthetics
+   Focus states provide clear visual feedback for keyboard navigation
+*/
 label {
     display: block;
     margin: 1.5rem 0 0.5rem;
@@ -379,6 +455,7 @@ label {
     color: var(--text-primary);
 }
 
+/* Text, email, and password input fields */
 input[type="text"],
 input[type="email"],
 input[type="password"] {
@@ -393,6 +470,7 @@ input[type="password"] {
     transition: all var(--transition-fast);
 }
 
+/* Focus state - highlight border and add subtle shadow */
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus {
@@ -402,6 +480,7 @@ input[type="password"]:focus {
     transform: translateY(-2px);
 }
 
+/* Checkbox styling with custom color */
 input[type="checkbox"] {
     width: 20px;
     height: 20px;
@@ -409,6 +488,7 @@ input[type="checkbox"] {
     accent-color: var(--accent-color);
 }
 
+/* Checkbox with label - flex layout for alignment */
 .modal-content label {
     display: flex;
     align-items: center;
@@ -416,17 +496,23 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
+/* Checkbox label spacing */
 .modal-content label:has(input[type="checkbox"]) {
     margin: 1rem 0;
 }
 
-/* --- BUTTON VARIATIONS --- */
+
+
+/* === BUTTON VARIATIONS ===
+   Different button styles for primary (signup) and secondary (cancel) actions
+*/
 .clearfix {
     display: flex;
     gap: 1rem;
     margin-top: 2rem;
 }
 
+/* Cancel and signup buttons - flex layout for equal widths */
 .cancelbtn,
 .signup {
     flex: 1;
@@ -440,6 +526,7 @@ input[type="checkbox"] {
     overflow: hidden;
 }
 
+/* Cancel button - secondary action with light background */
 .cancelbtn {
     background: rgba(0, 0, 0, 0.05);
     color: var(--text-primary);
@@ -450,6 +537,7 @@ input[type="checkbox"] {
     transform: translateY(-2px);
 }
 
+/* Signup button - primary action with gradient */
 .signup {
     background: var(--primary-gradient);
     color: white;
@@ -461,12 +549,17 @@ input[type="checkbox"] {
     box-shadow: var(--shadow-lg);
 }
 
-/* --- RESPONSIVE DESIGN --- */
+
+
+/* === RESPONSIVE DESIGN ===
+   Tablet breakpoint - adjusts spacing and sizes for medium screens
+*/
 @media (max-width: 768px) {
     header {
         padding: 2rem 1rem;
     }
 
+    /* Tighter icon spacing on tablet */
     .icon-bar {
         gap: 0.5rem;
         padding: 1rem 0.5rem;
@@ -481,11 +574,13 @@ input[type="checkbox"] {
         font-size: 1.25rem;
     }
 
+    /* Smaller hero image */
     .hero-image {
         border-radius: 12px;
         margin: 1rem;
     }
 
+    /* Responsive content padding */
     body > h1,
     body > p,
     body > button {
@@ -493,6 +588,7 @@ input[type="checkbox"] {
         padding-right: 1rem;
     }
 
+    /* Modal adjustment for tablet */
     .modal-content {
         width: 95%;
         margin: 10% auto;
@@ -502,6 +598,7 @@ input[type="checkbox"] {
         padding: 1.5rem;
     }
 
+    /* Stack buttons vertically on tablet */
     .clearfix {
         flex-direction: column;
     }
@@ -511,6 +608,9 @@ input[type="checkbox"] {
     }
 }
 
+/* === MOBILE BREAKPOINT ===
+   Mobile adjustments for small screens
+*/
 @media (max-width: 480px) {
     header h1 {
         font-size: 2rem;
@@ -520,6 +620,7 @@ input[type="checkbox"] {
         font-size: 0.9rem;
     }
 
+    /* Smaller icon buttons on mobile */
     .icon-bar a {
         width: 45px;
         height: 45px;
@@ -530,7 +631,13 @@ input[type="checkbox"] {
     }
 }
 
-/* --- ACCESSIBILITY --- */
+
+
+/* === ACCESSIBILITY ===
+   High-contrast focus indicators and motion preferences
+*/
+
+/* Respect user's motion preferences - disable animations for reduced-motion */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -541,18 +648,21 @@ input[type="checkbox"] {
     }
 }
 
-/* Focus visible for keyboard navigation */
+/* Keyboard focus indicator - visible outline for all interactive elements */
 *:focus-visible {
     outline: 3px solid var(--accent-color);
     outline-offset: 2px;
 }
 
-/* --- LOADING ANIMATION --- */
+/* === LOADING STATE ANIMATION ===
+   Shimmer effect for skeleton screens and loading placeholders
+*/
 @keyframes shimmer {
     0% { background-position: -1000px 0; }
     100% { background-position: 1000px 0; }
 }
 
+/* Loading class - apply to elements showing loading state */
 .loading {
     background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
     background-size: 1000px 100%;
