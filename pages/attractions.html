@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Attractions - PiP | Paisley in your Pocket</title>
+    <style>
+        .attraction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .attraction-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+        }
+        .attraction-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        .attraction-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        .attraction-content {
+            padding: 1.5rem;
+        }
+        .attraction-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+        }
+        .attraction-content p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PiP</h1>
+        <h2>Attractions & Things to Do</h2>
+    </header>
+
+    <nav class="icon-bar">
+        <a href="../index.html" aria-label="Home"><i class="fa fa-home"></i></a>
+        <a class="active" href="attractions.html" aria-label="Attractions" aria-current="page"><i class="fa fa-camera-retro"></i></a>
+        <a href="eat.html" aria-label="Restaurants"><i class="fa fa-coffee"></i></a>
+        <a href="hotels.html" aria-label="Hotels"><i class="fa fa-bed"></i></a>
+        <a href="info.html" aria-label="Information"><i class="fa fa-info"></i></a>
+    </nav>
+
+    <h1>Explore Paisley's Attractions</h1>
+    
+    <div class="attraction-grid">
+        <div class="attraction-card">
+            <div class="attraction-image"><i class="fa fa-landmark"></i></div>
+            <div class="attraction-content">
+                <h3>Paisley Abbey</h3>
+                <p>A stunning medieval abbey with over 850 years of history. Marvel at the architecture and discover royal connections.</p>
+            </div>
+        </div>
+
+        <div class="attraction-card">
+            <div class="attraction-image"><i class="fa fa-palette"></i></div>
+            <div class="attraction-content">
+                <h3>Paisley Museum</h3>
+                <p>World-famous collection of Paisley shawls and local history. Discover the town's textile heritage.</p>
+            </div>
+        </div>
+
+        <div class="attraction-card">
+            <div class="attraction-image"><i class="fa fa-tree"></i></div>
+            <div class="attraction-content">
+                <h3>Barshaw Park</h3>
+                <p>Beautiful parkland with woodland walks, play areas, and stunning views across Renfrewshire.</p>
+            </div>
+        </div>
+
+        <div class="attraction-card">
+            <div class="attraction-image"><i class="fa fa-music"></i></div>
+            <div class="attraction-content">
+                <h3>Paisley Town Hall</h3>
+                <p>Historic venue hosting concerts, theatre, and cultural events throughout the year.</p>
+            </div>
+        </div>
+
+        <div class="attraction-card">
+            <div class="attraction-image"><i class="fa fa-shopping-bag"></i></div>
+            <div class="attraction-content">
+                <h3>Paisley High Street</h3>
+                <p>Vibrant shopping district with major retailers, independent shops, and local markets.</p>
+            </div>
+        </div>
+
+        <div class="attraction-card">
+            <div class="attraction-image"><i class="fa fa-camera"></i></div>
+            <div class="attraction-content">
+                <h3>Coats Observatory</h3>
+                <p>Scotland's oldest public observatory offering stargazing and astronomy exhibitions.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Hotels & Accommodation - PiP | Paisley in your Pocket</title>
+    <style>
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .hotel-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .hotel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+        }
+        .hotel-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .hotel-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            position: relative;
+        }
+        .hotel-content {
+            padding: 2rem;
+        }
+        .hotel-content h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+            font-weight: 700;
+        }
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f5a623;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .hotel-content p {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .hotel-features {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .feature-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .hotel-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(0, 0, 0, 0.05);
+        }
+        .price {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .price-note {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+        .book-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PiP</h1>
+        <h2>Hotels & Accommodation</h2>
+    </header>
+
+    <nav class="icon-bar">
+        <a href="../index.html" aria-label="Home"><i class="fa fa-home"></i></a>
+        <a href="attractions.html" aria-label="Attractions"><i class="fa fa-camera-retro"></i></a>
+        <a href="eat.html" aria-label="Restaurants"><i class="fa fa-coffee"></i></a>
+        <a class="active" href="hotels.html" aria-label="Hotels" aria-current="page"><i class="fa fa-bed"></i></a>
+        <a href="info.html" aria-label="Information"><i class="fa fa-info"></i></a>
+    </nav>
+
+    <h1>Where to Stay</h1>
+    <p>Find the perfect accommodation for your visit to Paisley, from luxury hotels to budget-friendly options.</p>
+    
+    <div class="hotel-grid">
+        <div class="hotel-card">
+            <div class="hotel-badge">⭐ Luxury</div>
+            <div class="hotel-image">
+                <i class="fa fa-building"></i>
+            </div>
+            <div class="hotel-content">
+                <h3>The Paisley Grand</h3>
+                <div class="hotel-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <span>5-Star Hotel</span>
+                </div>
+                <p>Elegant luxury hotel in the heart of Paisley with spa facilities, fine dining, and premium amenities.</p>
+                <div class="hotel-features">
+                    <span class="feature-tag"><i class="fa fa-wifi"></i> Free WiFi</span>
+                    <span class="feature-tag"><i class="fa fa-spa"></i> Spa</span>
+                    <span class="feature-tag"><i class="fa fa-parking"></i> Parking</span>
+                </div>
+                <div class="hotel-price">
+                    <div>
+                        <div class="price">£185</div>
+                        <div class="price-note">per night</div>
+                    </div>
+                    <button class="book-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hotel-card">
+            <div class="hotel-badge">🏆 Popular</div>
+            <div class="hotel-image">
+                <i class="fa fa-hotel"></i>
+            </div>
+            <div class="hotel-content">
+                <h3>Paisley Park Inn</h3>
+                <div class="hotel-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>4-Star Hotel</span>
+                </div>
+                <p>Modern hotel with comfortable rooms, great location, and excellent value for money.</p>
+                <div class="hotel-features">
+                    <span class="feature-tag"><i class="fa fa-wifi"></i> Free WiFi</span>
+                    <span class="feature-tag"><i class="fa fa-utensils"></i> Restaurant</span>
+                    <span class="feature-tag"><i class="fa fa-briefcase"></i> Business</span>
+                </div>
+                <div class="hotel-price">
+                    <div>
+                        <div class="price">£95</div>
+                        <div class="price-note">per night</div>
+                    </div>
+                    <button class="book-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hotel-card">
+            <div class="hotel-badge">💰 Budget</div>
+            <div class="hotel-image">
+                <i class="fa fa-bed"></i>
+            </div>
+            <div class="hotel-content">
+                <h3>Riverside Lodge</h3>
+                <div class="hotel-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>3-Star Hotel</span>
+                </div>
+                <p>Cozy budget accommodation with all the essentials, perfect for short stays and travelers.</p>
+                <div class="hotel-features">
+                    <span class="feature-tag"><i class="fa fa-wifi"></i> Free WiFi</span>
+                    <span class="feature-tag"><i class="fa fa-mug-hot"></i> Breakfast</span>
+                    <span class="feature-tag"><i class="fa fa-paw"></i> Pet Friendly</span>
+                </div>
+                <div class="hotel-price">
+                    <div>
+                        <div class="price">£62</div>
+                        <div class="price-note">per night</div>
+                    </div>
+                    <button class="book-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hotel-card">
+            <div class="hotel-badge">🌿 Boutique</div>
+            <div class="hotel-image">
+                <i class="fa fa-landmark"></i>
+            </div>
+            <div class="hotel-content">
+                <h3>Abbey View Boutique</h3>
+                <div class="hotel-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-alt"></i>
+                    <span>Boutique Hotel</span>
+                </div>
+                <p>Charming boutique hotel with individually designed rooms and views of Paisley Abbey.</p>
+                <div class="hotel-features">
+                    <span class="feature-tag"><i class="fa fa-wifi"></i> Free WiFi</span>
+                    <span class="feature-tag"><i class="fa fa-glass-martini-alt"></i> Bar</span>
+                    <span class="feature-tag"><i class="fa fa-concierge-bell"></i> Concierge</span>
+                </div>
+                <div class="hotel-price">
+                    <div>
+                        <div class="price">£135</div>
+                        <div class="price-note">per night</div>
+                    </div>
+                    <button class="book-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

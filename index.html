@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Paisley - Your pocket guide to Scotland's largest town with attractions, dining, hotels, and local information.">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Modern font (Inter - 2026 standard) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Firebase SDK (modular version for 2026) -->
+    <script type="module">
+        // Firebase imports will go here when configured
+    </script>
+    
+    <title>PiP - Paisley in your Pocket | Discover Scotland's Largest Town</title>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>PiP</h1>
+        <h2>Paisley in your Pocket</h2>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="icon-bar" role="navigation" aria-label="Main navigation">
+        <a class="active" href="index.html" aria-label="Home" aria-current="page">
+            <i class="fa fa-home"></i>
+        </a>
+        <a href="pages/attractions.html" aria-label="Attractions">
+            <i class="fa fa-camera-retro"></i>
+        </a>
+        <a href="pages/eat.html" aria-label="Restaurants and Cafes">
+            <i class="fa fa-coffee"></i>
+        </a>
+        <a href="pages/hotels.html" aria-label="Hotels and Accommodation">
+            <i class="fa fa-bed"></i>
+        </a>
+        <a href="pages/info.html" aria-label="Information">
+            <i class="fa fa-info"></i>
+        </a>
+    </nav>
+
+    <!-- HERO IMAGE -->
+    <img src="images/uws.jpg" 
+         alt="Beautiful panoramic view of Paisley skyline with historic buildings and town center" 
+         class="hero-image"
+         loading="lazy">
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <h1>Welcome to PiP</h1>
+        
+        <p>
+            Paisley is the largest town in Scotland, located just a few miles from Glasgow on the banks of the White Cart Water.<br>
+            Once a quiet market town, Paisley was transformed into an international hub for textile design and production during the Industrial Revolution.<br>
+            In the present day, Paisley is a vibrant town with a lively music and entertainment scene alongside a great selection of shops, museums, and attractions.
+        </p>
+
+        <p><strong>Sign up for exclusive deals and updates</strong></p>
+        <button onclick="document.getElementById('signupModal').style.display='block'; document.body.style.overflow='hidden';" 
+                aria-label="Open sign up form">
+            Sign Up Now
+        </button>
+    </main>
+
+    <!-- SIGNUP MODAL -->
+    <div id="signupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <form class="modal-content" id="signupForm" novalidate>
+            <span onclick="document.getElementById('signupModal').style.display='none'; document.body.style.overflow='auto';" 
+                  class="close" 
+                  title="Close Modal"
+                  aria-label="Close sign up form">
+                &times;
+            </span>
+            
+            <div class="container">
+                <h1 id="modal-title">Sign Up</h1>
+                <p>Please fill in this form to create an account and receive exclusive updates.</p>
+                <hr>
+                
+                <label for='email'><b>Email</b></label>
+                <input type="email" 
+                       placeholder="Enter Email" 
+                       name="email" 
+                       id="email"
+                       autocomplete="email"
+                       required 
+                       aria-required="true">
+
+                <label for="password"><b>Password</b></label>
+                <input type="password" 
+                       placeholder="Enter Password (min. 8 characters)" 
+                       name="password" 
+                       id="password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required 
+                       aria-required="true">
+
+                <label for="password-repeat"><b>Repeat Password</b></label>
+                <input type="password" 
+                       placeholder="Repeat Password" 
+                       name="password-repeat" 
+                       id="password-repeat"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required 
+                       aria-required="true">
+
+                <label for="remember">
+                    <input type="checkbox" 
+                           checked="checked" 
+                           name="remember" 
+                           id="remember"
+                           style="margin-bottom:15px"> 
+                    Remember me
+                </label>
+
+                <p>By creating an account you agree to our <a href="#" style="color:#667eea; text-decoration: underline;">Terms & Privacy</a>.</p>
+
+                <div class="clearfix">
+                    <button type="button" 
+                            onclick="document.getElementById('signupModal').style.display='none'; document.body.style.overflow='auto';" 
+                            class="cancelbtn">
+                        Cancel
+                    </button>
+                    <button type="submit" class="signup">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

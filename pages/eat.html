@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Eat & Drink - PiP | Paisley in your Pocket</title>
+    <style>
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .restaurant-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .restaurant-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18);
+        }
+        .restaurant-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+        .restaurant-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            position: relative;
+        }
+        .restaurant-content {
+            padding: 1.75rem;
+        }
+        .restaurant-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+        }
+        .restaurant-type {
+            color: #667eea;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+        .restaurant-content p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        .restaurant-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f5a623;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PiP</h1>
+        <h2>Eat & Drink in Paisley</h2>
+    </header>
+
+    <nav class="icon-bar">
+        <a href="../index.html" aria-label="Home"><i class="fa fa-home"></i></a>
+        <a href="attractions.html" aria-label="Attractions"><i class="fa fa-camera-retro"></i></a>
+        <a class="active" href="eat.html" aria-label="Restaurants" aria-current="page"><i class="fa fa-coffee"></i></a>
+        <a href="hotels.html" aria-label="Hotels"><i class="fa fa-bed"></i></a>
+        <a href="info.html" aria-label="Information"><i class="fa fa-info"></i></a>
+    </nav>
+
+    <h1>Dining & Cafés</h1>
+    <p>Discover Paisley's vibrant food scene with everything from cozy cafés to fine dining.</p>
+    
+    <div class="restaurant-grid">
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <span class="restaurant-badge">Popular</span>
+                <i class="fa fa-utensils"></i>
+            </div>
+            <div class="restaurant-content">
+                <div class="restaurant-type">Italian Cuisine</div>
+                <h3>La Piazza</h3>
+                <p>Authentic Italian restaurant serving traditional pasta, pizza, and Mediterranean specialties.</p>
+                <div class="restaurant-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-alt"></i>
+                    <span>4.5/5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <i class="fa fa-mug-hot"></i>
+            </div>
+            <div class="restaurant-content">
+                <div class="restaurant-type">Café & Bakery</div>
+                <h3>The Coffee Pot</h3>
+                <p>Artisan coffee house with freshly baked pastries, sandwiches, and a cozy atmosphere.</p>
+                <div class="restaurant-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <span>5.0/5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <span class="restaurant-badge">New</span>
+                <i class="fa fa-pepper-hot"></i>
+            </div>
+            <div class="restaurant-content">
+                <div class="restaurant-type">Indian Cuisine</div>
+                <h3>Spice Garden</h3>
+                <p>Contemporary Indian dining with traditional flavors and modern presentation.</p>
+                <div class="restaurant-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>4.0/5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <i class="fa fa-fish"></i>
+            </div>
+            <div class="restaurant-content">
+                <div class="restaurant-type">Scottish Seafood</div>
+                <h3>The Seafood Shack</h3>
+                <p>Fresh Scottish seafood and locally sourced ingredients in a relaxed setting.</p>
+                <div class="restaurant-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-alt"></i>
+                    <span>4.6/5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <span class="restaurant-badge">Family Friendly</span>
+                <i class="fa fa-burger"></i>
+            </div>
+            <div class="restaurant-content">
+                <div class="restaurant-type">American Diner</div>
+                <h3>Main Street Grill</h3>
+                <p>Classic burgers, steaks, and comfort food in a family-friendly environment.</p>
+                <div class="restaurant-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>4.2/5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <i class="fa fa-wine-glass"></i>
+            </div>
+            <div class="restaurant-content">
+                <div class="restaurant-type">Fine Dining</div>
+                <h3>The Paisley Room</h3>
+                <p>Elegant fine dining experience with seasonal menus and an extensive wine list.</p>
+                <div class="restaurant-rating">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <span>4.8/5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
